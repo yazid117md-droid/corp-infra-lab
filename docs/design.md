@@ -27,10 +27,9 @@ Disks are not pre-allocated (thin provisioning).
 Windows Server evaluation lasts 180 days and Windows 11 Enterprise evaluation lasts 90 days.
 
 ### 4. Network
-- Dedicated virtual network `VMnet10`, type NAT, subnet `192.168.50.0/24`.
-- VMware's built-in DHCP is disabled on this network, because DC01 provides DHCP.
-- Default gateway (VMware NAT): `192.168.50.2`.
-
+- The default NAT network `VMnet8` is reused for this lab with subnet `192.168.50.0/24`. VMware Workstation allows only one NAT network, so a new NAT network cannot be created.
+-  VMware's built-in DHCP is disabled on this network, because DC01 provides DHCP.
+- Default gateway (VMware NAT): `192.168.50.2`. The host adapter `VMware Network Adapter VMnet8` uses `192.168.50.1`.
 ### 5. IP Plan
 | Host | IP | Method |
 |---|---|---|
@@ -90,10 +89,8 @@ Design only. No virtual machine has been created yet. Progress, screenshots, scr
 مدة النسخة التجريبية من `Windows Server` هي 180 يوماً، ومن `Windows 11 Enterprise` هي 90 يوماً.
 
 ### ٤. الشبكة
-- شبكة افتراضية مخصصة `VMnet10` من نوع `NAT` بنطاق `192.168.50.0/24`.
-- خدمة `DHCP` المدمجة في `VMware` معطلة على هذه الشبكة، لأن `DC01` هو من يوزع العناوين.
-- بوابة الشبكة (`NAT` الخاص بـ `VMware`): `192.168.50.2`.
-
+- أُعيد استخدام شبكة `NAT` الافتراضية `VMnet8` لهذا المختبر بنطاق `192.168.50.0/24`. يسمح `VMware Workstation` بشبكة `NAT` واحدة فقط، فلا يمكن إنشاء شبكة `NAT` جديدة.- خدمة `DHCP` المدمجة في `VMware` معطلة على هذه الشبكة، لأن `DC01` هو من يوزع العناوين.
+- بوابة الشبكة (`NAT` الخاص بـ `VMware`): `192.168.50.2`، ومحول الجهاز المضيف `VMware Network Adapter VMnet8` عنوانه `192.168.50.1`.
 ### ٥. خطة العناوين
 | الجهاز | العنوان | الطريقة |
 |---|---|---|
